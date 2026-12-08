@@ -732,6 +732,34 @@ p {
     text-align: center;
 }
 
+.about-exhibitions {
+    margin-top: 3rem;
+    text-align: left;
+}
+
+.about-exhibitions ul {
+    margin-top: 1rem;
+    list-style: none;
+}
+
+.about-exhibitions li {
+    padding: 1rem 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.about-exhibitions a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    line-height: 1.6;
+}
+
+.about-exhibitions span {
+    display: block;
+    margin-top: 0.25rem;
+    color: #444;
+}
+
 /* Hamburger Menu */
 .hamburger {
     display: none;

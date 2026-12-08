@@ -1,101 +1,24 @@
-# Improvement Ideas
+# Improvement ideas
 
-*Updated: 2026-03-07*
+The [project context](PROJECT_CONTEXT.md) records the agreed scope and the current implementation. The [release checklist](RELEASE.md) tracks work for the first publication, including the Specimens video exports and the Embroidery page. The items below are proposals.
 
-## Purpose
+## Content and navigation
 
-This file is a short backlog of possible improvements for the portfolio. It should stay practical and aligned with the project rules:
+- Finish the copy for Specimens vol2 and Mushrooms before featuring either work. Use the modular Specimens layout when the imagery supports a full presentation. Review the initial HTML titles, subtitles and descriptions as well as the text inserted by JavaScript.
+- Review mobile navigation on Mushrooms, which lacks the hamburger button. Check keyboard focus, menu state (`aria-expanded` and `aria-controls`), scrollbar visibility, caption contrast and playback controls on public pages.
+- Align copyright years and favicon markup. Check static navigation links alongside those generated from `PROJECTS` when changing the project sequence.
 
-- pure HTML, CSS, and JavaScript
-- no frameworks
-- preserve the current visual style
-- prefer CSS animation where possible
-- prioritize performance
+## Media and performance
 
-## Current Priorities
+- Measure transfer size, Largest Contentful Paint and video requests for the homepage and the heaviest project page at desktop and mobile widths. Check which orientation loads on a throttled mobile connection and whether off-screen gallery videos start together.
+- Consider lazy loading gallery media and an H.264 alternative if browser tests identify a playback gap. Compare gradients, organic detail and slow movement when evaluating encodes.
+- Review placeholder assets after replacing their references in the templates. Keep unused design references out of the published files. If filenames with repeated orientation tokens are renamed, update their consumers together.
 
-### 1. Video Loading
+## Search, sharing and dependencies
 
-- Lazy-load project videos when they approach the viewport.
-- Preload only the most important landing media.
-- Improve poster usage so loading feels faster before video playback starts.
+- Add individual meta descriptions to the homepage and project pages. The [All links page](../links/index.html) already has one. Once the production URL structure is confirmed, add canonical URLs and Open Graph titles, descriptions, images and page types. Consider JSON-LD afterwards.
+- Review self-hosting or subsetting Google Fonts and Font Awesome. Evaluate the scrolling benefit and runtime cost of Lenis with reduced motion enabled and disabled.
 
-Why it matters:
-- This is the highest-value performance work on a video-heavy site.
+## Presentation ideas
 
-### 2. Motion Polish
-
-- Add staggered reveal timing to project items.
-- Refine section transitions without making the site feel busy.
-- Keep motion subtle and mostly CSS-driven.
-
-Why it matters:
-- Improves perceived quality without changing the visual language.
-
-### 3. Navigation and Scroll Feedback
-
-- Add a simple scroll progress indicator.
-- Review scroll-triggered nav timing and smoothness.
-- Consider a light parallax effect only if it does not hurt performance.
-
-Why it matters:
-- Small feedback improvements can make the site feel more deliberate.
-
-### 4. Project Presentation
-
-- Add project detail pages for stronger storytelling.
-- Expand projects with more media, process shots, or short case-study text.
-- Consider lightweight filtering only if the number of projects grows enough to justify it.
-
-Why it matters:
-- Better content structure is often more valuable than decorative interaction.
-
-## Secondary Ideas
-
-### View Transitions API
-
-- Useful for page-to-page or card-to-detail transitions.
-- Should be treated as progressive enhancement.
-- Worth doing only after loading performance is in good shape.
-
-### Smooth Motion Library
-
-- A lightweight smooth-scroll library such as `Lenis` could make the site feel more polished.
-- This should be evaluated carefully against bundle cost, scroll behavior, and mobile performance.
-- Only worth adding if the benefit is clearly visible and the implementation stays simple.
-
-### Cursor Effects
-
-- Custom cursor or magnetic hover effects could add polish.
-- These should stay subtle and should not interfere with usability.
-- Lower priority than performance and content improvements.
-
-### Animated Texture
-
-- A very subtle animated grain layer could add depth.
-- Only worth testing if it has negligible performance cost.
-
-## Ideas to Treat Carefully
-
-- Smooth-scroll libraries add weight and should not be a default choice.
-- Swipe systems, pull-to-refresh, or app-like gestures are probably unnecessary for this site.
-- Theme switching is not a priority unless there is a strong design reason for it.
-- Infinite scroll or pagination should wait until content size actually requires it.
-
-## Suggested Order
-
-1. Lazy loading for project videos
-2. Preload review for above-the-fold media
-3. Staggered reveal polish
-4. Scroll progress indicator
-5. Project detail pages
-6. View Transitions API
-
-## Rule for New Ideas
-
-Before adding a feature, check:
-
-- Does it improve performance, clarity, or presentation?
-- Does it fit the current visual style?
-- Can it be done without a framework?
-- Is it worth the extra page weight and maintenance?
+The [double-landing proposal](DOUBLE-LANDING-PLAN.md) has its own design and performance criteria. Scroll progress, parallax, cursor effects and animated grain have lower priority than the work itself. The current collection gives little reason to introduce infinite scrolling, filters, theme switching or gesture navigation.

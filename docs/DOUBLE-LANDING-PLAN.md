@@ -1,8 +1,14 @@
 # Double Landing Direction
 
+The [project context](PROJECT_CONTEXT.md) describes the current homepage and the agreed release scope.
+
+> Status: concept only; not implemented in the current homepage as of 2026-09-07.
+>
+> Re-evaluate after the current oversized project media has been optimized. A second reel must not compete with the first hero download or delay access to the work grid on mobile.
+
 ## Summary
 
-Adopt the double-landing structure.
+Proposed direction: adopt a double-landing structure if performance testing supports it.
 
 The concept is strong because it matches the two identities you want to show:
 - landing 1 presents authorship and point of view
@@ -61,3 +67,13 @@ The key is to make the two sections do different jobs. If both behave like full-
 - Landing 2 should focus on professional/client work only.
 - The later grid can remain broader and mixed unless you later decide to split it into categories.
 - The current visual style stays intact: dark cinematic hero, restrained typography, CSS-first motion, no framework changes.
+
+## Current Implementation Gap
+
+- The homepage currently has one full-screen landing followed directly by the work grid.
+- The current subtitle remains `3D ARTIST & ANIMATOR`.
+- No professional reel section or second landing media exists yet.
+- Navigation currently reveals after approximately half of landing 1, which already matches the proposed trigger direction.
+- Any implementation should lazy-load landing 2 and be measured against the existing homepage baseline.
+
+*Last reviewed: 2026-09-07*

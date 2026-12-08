@@ -4,35 +4,35 @@ const PROJECTS = {
         subtitle: 'Personal / 2022',
         description: 'Archive-like studies combining still imagery, moving image and short descriptive fragments.',
         poster: 'specimens/1174x788_spec_a.jpg',
-        video: 'assets/specimens_vol2-desktop-desktop-1440x810.mp4'
+        video: 'assets/cards/specimens_vol1/specimens_vol1-desktop-1440x810.mp4'
     },
     'gemmules': {
         title: 'Gemmules',
         subtitle: 'Personal / 2022',
         description: 'Short-form motion studies built from clustered organic forms and repeated structures.',
-        poster: 'assets/gemmules-desktop-desktop-poster.jpg',
-        video: 'assets/gemmules-desktop-desktop-1440x810.mp4'
+        poster: 'assets/cards/gemmules/gemmules-desktop-poster.jpg',
+        video: 'assets/cards/gemmules/gemmules-desktop-1440x810.mp4'
     },
     'specimens-vol2': {
         title: 'Specimens vol2',
         subtitle: 'Personal Animation / 2026',
         description: 'New work. Description coming soon.',
-        poster: 'assets/specimens_vol2-desktop-desktop-poster.jpg',
-        video: 'assets/specimens_vol2-desktop-desktop-1440x810.mp4'
+        poster: 'assets/cards/specimens_vol2/specimens_vol2-desktop-poster.jpg',
+        video: 'assets/cards/specimens_vol2/specimens_vol2-desktop-1440x810.mp4'
     },
     'embroidery': {
         title: 'Embroidery',
         subtitle: 'Personal Animation / 2026',
         description: 'New work. Description coming soon.',
-        poster: 'assets/embroidery-desktop-desktop-poster.jpg',
-        video: 'assets/embroidery-desktop-desktop-1440x810.mp4'
+        poster: 'assets/cards/embroidery/embroidery-desktop-poster.jpg',
+        video: 'assets/cards/embroidery/embroidery-desktop-1440x810.mp4'
     },
     'mushrooms': {
         title: 'Mushrooms',
         subtitle: 'Personal Animation / 2026',
         description: 'New work. Description coming soon.',
-        poster: 'assets/mushrooms-desktop-desktop-poster.jpg',
-        video: 'assets/mushrooms-desktop-desktop-1440x810.mp4'
+        poster: 'assets/cards/mushrooms/mushrooms-desktop-poster.jpg',
+        video: 'assets/cards/mushrooms/mushrooms-desktop-1440x810.mp4'
     }
 };
 
@@ -338,8 +338,11 @@ function hydrateProjectPage() {
     }
 
     if (video && videoSource) {
-        videoSource.src = getAssetPath(project.video);
-        video.load();
+        const path = getAssetPath(project.video);
+        if (videoSource.getAttribute('src') !== path) {
+            videoSource.src = path;
+            video.load();
+        }
 
         // Autoplay can be flaky when sources are swapped dynamically; try to start playback.
         video.play().catch(() => {});
