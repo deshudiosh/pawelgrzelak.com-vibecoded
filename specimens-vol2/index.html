@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Title | Paweł Grzelak</title>
+    <title>Specimens vol2 | Paweł Grzelak</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../style.css?v=specimens-gallery-spacing">
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
@@ -15,9 +15,9 @@
 </head>
 <body data-page="project" data-project="specimens-vol2">
 
-    <nav id="main-nav" class="visible" style="transform: translateY(0); background: var(--nav-bg);">
+    <nav id="main-nav">
         <div class="nav-container">
-            <a href="../" class="logo">PG</a>
+            <a href="../#landing" class="logo">PG</a>
             <button class="hamburger" aria-label="Toggle menu">
                 <span></span>
                 <span></span>
@@ -33,37 +33,117 @@
     </nav>
 
     <main>
-        <header class="project-header">
-            <h1 class="section-title project-title" style="border: none; margin-bottom: 10px;">Project Title</h1>
-            <p class="artist-subtitle project-subtitle">Category / Year</p>
+        <header class="project-hero">
+            <video class="project-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true"
+                   data-desktop-poster="../assets/specimens_vol2-desktop-poster.jpg" data-mobile-poster="../assets/specimens_vol2-mobile-poster.jpg">
+                <source src="../assets/specimens_vol2-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                <source src="../assets/specimens_vol2-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                <source src="../assets/specimens_vol2-desktop-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                <source src="../assets/specimens_vol2-desktop-960x540.webm" type='video/webm; codecs="vp9"'>
+            </video>
+            <div class="project-hero-copy reveal active">
+                <h1 class="project-title">Specimens vol2</h1>
+                <p class="artist-subtitle project-subtitle">Personal art project / 2023</p>
+            </div>
         </header>
 
-        <div class="project-video-container">
-            <video class="project-video" autoplay muted playsinline controls poster="../assets/cards/specimens_vol2/specimens_vol2-desktop-poster.jpg">
-                <source class="project-video-source" src="../assets/cards/specimens_vol2/specimens_vol2-desktop-1440x810.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="project-description">
-            <p class="project-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </div>
-
-        <section class="project-pagination" aria-label="Project navigation">
-            <div class="project-nav-links">
-                <a href="../mushrooms/" class="project-nav-link project-nav-prev">
-                    <span class="project-nav-label">Prev</span>
-                    <strong class="project-nav-name">Previous Project</strong>
-                </a>
-                <a href="../embroidery/" class="project-nav-link project-nav-next">
-                    <span class="project-nav-label">Next</span>
-                    <strong class="project-nav-name">Next Project</strong>
-                </a>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
             </div>
-            <a href="../" class="back-link">
-                <span class="back-link-arrow" aria-hidden="true"></span>
-                <span>Back to all projects</span>
-            </a>
+            <div class="arrow">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+
+        <section class="project-shell">
+            <div class="project-shell-inner">
+                <div class="specimens-gallery">
+                    <section class="specimens-introduction">
+                        <h2 class="gallery-label">The series</h2>
+                        <p>This volume continues <a href="../specimens/"><i>Specimens</i></a>, my series of imaginary deep-sea creatures. The camera follows three new specimens in the dark, moving close enough to pick out a single filament as it bends.</p>
+                    </section>
+
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-g" aria-describedby="note-g" data-desktop-poster="specimen-g-desktop-poster.jpg" data-mobile-poster="specimen-g-mobile-poster.jpg">
+                            <source src="specimen-g-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-g-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-g-desktop-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-g-desktop-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-g-desktop-1440x810.mp4">Watch Specimen G</a>
+                        </video>
+                        <figcaption id="film-g">Specimen G</figcaption>
+                    </figure>
+
+                    <section id="project-story" class="specimens-story">
+                        <div class="specimens-story-copy">
+                            <h2 class="gallery-label">Project story</h2>
+                            <blockquote>
+                                <p id="note-g">For this volume, I imagined a limb halfway between an octopus’s arm and a tarantula’s leg. It could curl along its length or fold at a sharp angle. I looked to jellyfish for the translucent membranes that stretch between the limbs.</p>
+                            </blockquote>
+                        </div>
+                    </section>
+
+                    <div class="specimens-comparison">
+                        <figure class="specimen-card specimen-film">
+                            <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                                   aria-labelledby="film-f" aria-describedby="note-f" data-desktop-poster="specimen-f-desktop-poster.jpg" data-mobile-poster="specimen-f-mobile-poster.jpg">
+                                <source src="specimen-f-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                                <source src="specimen-f-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                                <source src="specimen-f-desktop-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                                <source src="specimen-f-desktop-960x540.webm" type='video/webm; codecs="vp9"'>
+                                <a href="specimen-f-desktop-1440x810.mp4">Watch Specimen F</a>
+                            </video>
+                            <figcaption id="film-f">Specimen F</figcaption>
+                        </figure>
+                        <aside class="specimens-reference" aria-label="Detail of Specimen F">
+                            <figure class="specimen-card">
+                                <img src="specimen-f-detail.jpg" width="648" height="432" loading="lazy" alt="Close-up of the clear beads at the tips of F’s antennae">
+                            </figure>
+                            <p id="note-f">For Specimen F, I focused on its slender antennae. Each curves in a slightly different arc and ends in a tiny translucent bead.</p>
+                        </aside>
+                    </div>
+
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-h" aria-describedby="microplankton-h" data-desktop-poster="specimen-h-desktop-poster.jpg" data-mobile-poster="specimen-h-mobile-poster.jpg">
+                            <source src="specimen-h-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-h-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-h-desktop-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-h-desktop-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-h-desktop-1440x810.mp4">Watch Specimen H</a>
+                        </video>
+                        <figcaption id="film-h">Specimen H</figcaption>
+                    </figure>
+
+                    <aside id="microplankton" class="specimens-reference specimen-detail-below" aria-label="Microplankton around Specimen H">
+                        <p id="microplankton-h">I used microplankton to make the movement of the water visible. As the creatures swim, tiny specks trace the currents they leave behind.</p>
+                        <figure class="specimen-card">
+                            <img src="microplancton.webp" width="672" height="763" loading="lazy" alt="Tiny pale specks of microplankton suspended beside a green lobe of Specimen H">
+                        </figure>
+                    </aside>
+                </div>
+
+                <section class="project-pagination reveal" aria-label="Project navigation">
+                    <div class="project-nav-links">
+                        <a href="../gemmules/" class="project-nav-link project-nav-prev">
+                            <span class="project-nav-label">Prev</span>
+                            <strong class="project-nav-name">Gemmules</strong>
+                        </a>
+                        <a href="../embroidery/" class="project-nav-link project-nav-next">
+                            <span class="project-nav-label">Next</span>
+                            <strong class="project-nav-name">Embroidery</strong>
+                        </a>
+                    </div>
+                    <a href="../" class="back-link">
+                        <span class="back-link-arrow" aria-hidden="true"></span>
+                        <span>Back to all projects</span>
+                    </a>
+                </section>
+            </div>
         </section>
     </main>
 

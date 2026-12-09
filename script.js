@@ -15,10 +15,10 @@ const PROJECTS = {
     },
     'specimens-vol2': {
         title: 'Specimens vol2',
-        subtitle: 'Personal Animation / 2026',
-        description: 'New work. Description coming soon.',
-        poster: 'assets/cards/specimens_vol2/specimens_vol2-desktop-poster.jpg',
-        video: 'assets/cards/specimens_vol2/specimens_vol2-desktop-1440x810.mp4'
+        subtitle: 'Personal art project / 2023',
+        description: 'Three more imaginary deep-sea creatures join the Specimens series. Each short loop follows a single organism in motion.',
+        poster: 'assets/specimens_vol2-desktop-poster.jpg',
+        video: 'assets/specimens_vol2-desktop-1440x810.mp4'
     },
     'embroidery': {
         title: 'Embroidery',
@@ -51,8 +51,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initAnchorScrolling();
     initRevealAnimations();
     initViewTransitions();
+    initResponsiveProjectVideos();
     initLazyVideos();
-    initProjectThumbPlayback();
+    initViewportVideoPlayback();
 });
 
 function initSmoothScroll() {
@@ -203,6 +204,28 @@ function initRevealAnimations() {
     });
 }
 
+function initResponsiveProjectVideos() {
+    const videos = document.querySelectorAll('video[data-mobile-poster]');
+    if (!videos.length) return;
+
+    const desktop = window.matchMedia('(min-width: 768px)');
+    function updatePosters() {
+        videos.forEach((video) => {
+            video.poster = desktop.matches ? video.dataset.desktopPoster : video.dataset.mobilePoster;
+        });
+    }
+
+    updatePosters();
+    desktop.addEventListener('change', () => {
+        updatePosters();
+        videos.forEach((video) => {
+            const resume = !video.paused;
+            video.load();
+            if (resume) video.play().catch(() => {});
+        });
+    });
+}
+
 function initLazyVideos() {
     const lazyVideos = document.querySelectorAll('video[data-lazy="true"]');
 
@@ -246,18 +269,20 @@ function initLazyVideos() {
     });
 }
 
-function initProjectThumbPlayback() {
-    const thumbVideos = document.querySelectorAll('.project-thumb');
+function initViewportVideoPlayback() {
+    const videos = document.querySelectorAll('.project-thumb, .specimen-film video, .project-hero-video[data-mobile-poster]');
 
-    if (!thumbVideos.length || !('IntersectionObserver' in window)) {
+    if (!videos.length || !('IntersectionObserver' in window)) {
         return;
     }
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const playbackObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
             const video = entry.target;
 
-            if (entry.isIntersecting) {
+            if (entry.isIntersecting && (!video.controls || entry.intersectionRatio >= 0.35)) {
+                if (video.controls && reducedMotion.matches) return;
                 if (video.dataset.loaded === 'true' || video.querySelector('source[src]')) {
                     video.play().catch(() => {});
                 }
@@ -270,7 +295,7 @@ function initProjectThumbPlayback() {
         threshold: 0.35
     });
 
-    thumbVideos.forEach((video) => {
+    videos.forEach((video) => {
         playbackObserver.observe(video);
     });
 }

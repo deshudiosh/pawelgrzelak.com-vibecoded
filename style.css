@@ -581,6 +581,190 @@ footer {
     align-content: start;
 }
 
+.specimens-gallery {
+    display: grid;
+    gap: clamp(36px, 5vw, 76px);
+}
+
+.specimens-gallery img,
+.specimen-film video {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.specimen-film video {
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+@media (width < 768px) {
+    .specimen-film video[data-mobile-poster] {
+        aspect-ratio: 9 / 16;
+    }
+}
+
+.specimen-film figcaption {
+    font-size: 0.88rem;
+    color: #24211c;
+}
+
+.gallery-label {
+    margin-bottom: 0.7rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #625e54;
+}
+
+.specimens-story,
+.specimens-comparison,
+.specimens-exhibition,
+.specimens-introduction {
+    display: grid;
+    align-items: start;
+    gap: 20px;
+}
+
+.specimens-story {
+    width: min(100%, 990px);
+    justify-self: center;
+}
+
+.specimens-story figure {
+    display: none;
+}
+
+.specimens-story-copy {
+    position: relative;
+    padding-left: 28px;
+}
+
+.specimens-story-copy::before {
+    content: "“" / "";
+    position: absolute;
+    top: 17px;
+    left: 0;
+    color: #786e55;
+    font: 65px/0.95 Georgia, serif;
+}
+
+.specimens-story-copy .gallery-label {
+    margin-bottom: 15px;
+}
+
+.specimens-story blockquote p {
+    color: #24221e;
+    font: italic 1.1875rem/1.42 Georgia, serif;
+    letter-spacing: -0.023em;
+    text-wrap: pretty;
+}
+
+@media (width < 768px) {
+    .specimens-reference {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-items: start;
+        gap: clamp(12px, 3vw, 20px);
+        padding-bottom: 24px;
+        border-bottom: 1px solid #b9b3a8;
+    }
+
+    .specimens-reference figure {
+        order: 1;
+    }
+}
+
+.specimens-reference p,
+.specimens-introduction p,
+.specimens-exhibition p {
+    max-width: 60ch;
+    line-height: 1.55;
+}
+
+.specimens-introduction,
+.specimens-exhibition {
+    grid-template-columns: minmax(0, 54ch);
+    justify-content: center;
+    gap: 0;
+    border-block: 1px solid #b9b3a8;
+    padding-block: clamp(24px, 3.5vw, 48px);
+}
+
+.specimen-detail-below {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    scroll-margin-top: 6rem;
+}
+
+.specimens-introduction a,
+.specimens-exhibition a {
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+}
+
+@media (min-width: 768px) {
+    .specimens-comparison {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
+        column-gap: 6%;
+    }
+
+    .specimens-story {
+        grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr);
+        gap: 30px;
+    }
+
+    .specimens-story-continued {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.4fr);
+    }
+
+    .specimens-story-copy {
+        padding-left: 44px;
+    }
+
+    .specimens-story-copy:only-child {
+        grid-column: 1 / -1;
+        max-width: 46rem;
+        justify-self: center;
+    }
+
+    .specimens-story-copy::before {
+        top: 15px;
+        font-size: 94px;
+    }
+
+    .specimens-story blockquote p {
+        font-size: 1.5625rem;
+        line-height: 1.39;
+        letter-spacing: -0.031em;
+    }
+
+    .specimens-story-continued figure { order: 1; }
+    .specimens-story figure {
+        display: block;
+        align-self: stretch;
+        position: relative;
+    }
+
+    .specimens-story figure img {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        object-fit: cover;
+    }
+    .specimens-reference p { margin-top: 1rem; }
+    .specimens-comparison .specimen-film { grid-column: 2; grid-row: 1; }
+    .specimens-comparison > .specimens-reference { grid-column: 1; grid-row: 1; }
+    .specimen-detail-below {
+        grid-template-columns: min(30%, 14rem) min(66%, 672px);
+        justify-content: end;
+        gap: min(4%, 2rem);
+    }
+    .specimen-detail-below p { margin-top: 0; }
+    .specimens-introduction p,
+    .specimens-exhibition p { font-size: 1.25rem; }
+}
+
 .project-video-container {
     max-width: 1200px;
     margin: 0 auto 40px;
@@ -629,6 +813,10 @@ footer {
     margin: 0 auto;
     padding: 0 20px;
     margin-top: 192px;
+}
+
+.specimens-gallery + .project-pagination {
+    margin-top: 230px;
 }
 
 body[data-page="project"] main {
@@ -951,6 +1139,10 @@ p {
     .project-pagination {
         margin-bottom: 0;
         margin-top: 112px;
+    }
+
+    .specimens-gallery + .project-pagination {
+        margin-top: 134px;
     }
 
     body[data-page="project"] main {
