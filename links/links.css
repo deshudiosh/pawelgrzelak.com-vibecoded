@@ -15,7 +15,7 @@ body {
 .backdrop {
     position: fixed;
     inset: 0;
-    background: center / cover url('../assets/landings/home/landing-desktop-poster.jpg');
+    background: center / cover url('../assets/landing-desktop-poster.jpg');
     pointer-events: none;
 }
 
@@ -103,7 +103,7 @@ header, .home { text-shadow: 0 1px 6px #000; }
     .home span { color: LinkText; }
 }
 @media (max-width: 767px) {
-    .backdrop { background-image: url('../assets/landings/home/landing-mobile-poster.jpg'); }
+    .backdrop { background-image: url('../assets/landing-mobile-poster.jpg'); }
     main { padding-block: clamp(.5rem, 2svh, 1.25rem); }
     header img { width: clamp(3rem, 10svh, 5rem); }
     header h1 { margin-top: clamp(.35rem, 1.4svh, .875rem); }

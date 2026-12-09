@@ -1,17 +1,17 @@
 const PROJECTS = {
     'specimens': {
         title: 'Specimens',
-        subtitle: 'Personal / 2022',
-        description: 'Archive-like studies combining still imagery, moving image and short descriptive fragments.',
+        subtitle: 'Personal art project / 2022',
+        description: 'Specimens is a series of short animations imagining the creatures a deep-sea expedition might encounter. Their shapes and movements echo those seen in footage of marine life, from the slow pulse of a tentacle to the way a creature folds as it turns in the water.',
         poster: 'specimens/1174x788_spec_a.jpg',
-        video: 'assets/cards/specimens_vol1/specimens_vol1-desktop-1440x810.mp4'
+        video: 'assets/specimens_vol1-desktop-1440x810.mp4'
     },
     'gemmules': {
         title: 'Gemmules',
         subtitle: 'Personal / 2022',
         description: 'Short-form motion studies built from clustered organic forms and repeated structures.',
-        poster: 'assets/cards/gemmules/gemmules-desktop-poster.jpg',
-        video: 'assets/cards/gemmules/gemmules-desktop-1440x810.mp4'
+        poster: 'assets/gemmules-desktop-poster.jpg',
+        video: 'assets/gemmules-desktop-1440x810.mp4'
     },
     'specimens-vol2': {
         title: 'Specimens vol2',
@@ -24,15 +24,15 @@ const PROJECTS = {
         title: 'Embroidery',
         subtitle: 'Personal Animation / 2026',
         description: 'New work. Description coming soon.',
-        poster: 'assets/cards/embroidery/embroidery-desktop-poster.jpg',
-        video: 'assets/cards/embroidery/embroidery-desktop-1440x810.mp4'
+        poster: 'assets/embroidery-desktop-poster.jpg',
+        video: 'assets/embroidery-desktop-1440x810.mp4'
     },
     'mushrooms': {
         title: 'Mushrooms',
         subtitle: 'Personal Animation / 2026',
         description: 'New work. Description coming soon.',
-        poster: 'assets/cards/mushrooms/mushrooms-desktop-poster.jpg',
-        video: 'assets/cards/mushrooms/mushrooms-desktop-1440x810.mp4'
+        poster: 'assets/mushrooms-desktop-poster.jpg',
+        video: 'assets/mushrooms-desktop-1440x810.mp4'
     }
 };
 

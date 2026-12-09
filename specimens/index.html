@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Title | Paweł Grzelak</title>
+    <title>Specimens | Paweł Grzelak</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
@@ -34,20 +34,19 @@
 
     <main>
         <header class="project-hero">
-            <video class="project-hero-video desktop" autoplay muted loop playsinline preload="metadata" poster="../assets/landings/specimens/specimens_landing-desktop-poster.jpg">
-                <source src="../assets/landings/specimens/specimens_landing-desktop-1920x1080.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 768px)">
-                <source src="../assets/landings/specimens/specimens_landing-desktop-1280x720.webm" type="video/webm" media="(min-width: 768px)">
+            <video class="project-hero-video desktop" autoplay muted loop playsinline preload="metadata" poster="./specimens_landing-desktop-poster.jpg">
+                <source src="./specimens_landing-desktop-1920x1080.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 768px)">
+                <source src="./specimens_landing-desktop-1280x720.webm" type="video/webm" media="(min-width: 768px)">
                 Your browser does not support the video tag.
             </video>
-            <video class="project-hero-video mobile" autoplay muted loop playsinline preload="metadata" poster="../assets/landings/specimens/specimens_landing-mobile-poster.jpg">
-                <source src="../assets/landings/specimens/specimens_landing-mobile-1080x1920.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                <source src="../assets/landings/specimens/specimens_landing-mobile-720x1280.webm" type="video/webm" media="(width < 768px)">
+            <video class="project-hero-video mobile" autoplay muted loop playsinline preload="metadata" poster="./specimens_landing-mobile-poster.jpg">
+                <source src="./specimens_landing-mobile-1080x1920.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                <source src="./specimens_landing-mobile-720x1280.webm" type="video/webm" media="(width < 768px)">
                 Your browser does not support the video tag.
             </video>
-            <div class="overlay-gradient"></div>
             <div class="project-hero-copy reveal active">
-                <h1 class="project-title">Project Title</h1>
-                <p class="artist-subtitle project-subtitle">Category / Year</p>
+                <h1 class="project-title">Specimens</h1>
+                <p class="artist-subtitle project-subtitle">Personal art project / 2022</p>
             </div>
         </header>
 
@@ -64,50 +63,109 @@
 
         <section class="project-shell">
             <div class="project-shell-inner">
-                <section class="project-intro-grid reveal">
-                    <div class="project-intro-copy">
-                        <p class="project-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-                        <p>In 1960, we accomplished a historic feat when we set foot on the deepest known point on the Earth's surface. Since then, vast stretches of the ocean floor have remained largely unseen, waiting to be discovered.</p>
-                    </div>
+                <div class="specimens-gallery">
+                    <section class="specimens-introduction">
+                        <h2 class="gallery-label">The series</h2>
+                        <p class="project-copy">Specimens is a series of short animations imagining the creatures a deep-sea expedition might encounter. Their shapes and movements echo those seen in footage of marine life, from the slow pulse of a tentacle to the way a creature folds as it turns in the water.</p>
+                    </section>
 
-                    <figure class="specimen-card specimen-card-portrait">
-                        <div class="specimen-media specimen-media-placeholder">
-                            <span>video</span>
-                        </div>
-                        <figcaption>Specimen A</figcaption>
-                    </figure>
-                </section>
-
-                <section class="specimen-strip reveal">
-                    <figure class="specimen-card">
-                        <img class="specimen-media" src="../specimens/1174x788_spec_b.jpg" alt="Specimens study B" loading="lazy">
-                        <figcaption>Specimen B</figcaption>
-                    </figure>
-                </section>
-
-                <section class="specimen-strip reveal">
-                    <figure class="specimen-card">
-                        <img class="specimen-media" src="../specimens/1174x788_spec_c.jpg" alt="Specimens study C" loading="lazy">
-                        <figcaption>Specimen C</figcaption>
-                    </figure>
-                </section>
-
-                <section class="project-aside-grid reveal">
-                    <figure class="specimen-card specimen-card-vertical">
-                        <img class="specimen-media" src="../specimens/1174x788_spec_d.jpg" alt="Specimens study D" loading="lazy">
-                        <figcaption>Specimen D</figcaption>
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-e" data-desktop-poster="specimen-e-poster.jpg" data-mobile-poster="specimen-e-mobile-poster.jpg">
+                            <source src="specimen-e-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-e-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-e-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-e-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-e-1440x810.mp4">Watch Specimen E</a>
+                        </video>
+                        <figcaption id="film-e">Specimen E</figcaption>
                     </figure>
 
-                    <div class="project-aside-stack">
-                        <figure class="specimen-card specimen-card-small">
-                            <img class="specimen-media" src="../specimens/587x394_spec_c_portugese_man_o_war.jpg" alt="Portuguese man o' war still from Specimens" loading="lazy">
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-a" data-desktop-poster="specimen-a-poster.jpg" data-mobile-poster="specimen-a-mobile-poster.jpg">
+                            <source src="specimen-a-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-a-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-a-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-a-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-a-1440x810.mp4">Watch Specimen A</a>
+                        </video>
+                        <figcaption id="film-a">Specimen A</figcaption>
+                    </figure>
+
+                    <section id="project-story" class="specimens-story">
+                        <figure class="specimen-card">
+                            <img src="1174x788_spec_a.jpg" width="1174" height="788" loading="lazy" alt="Translucent branches with yellow tips against a black background">
                         </figure>
-
-                        <div class="project-aside-copy">
-                            <p>Lorem ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s.</p>
+                        <div class="specimens-story-copy">
+                            <h2 class="gallery-label">Project story</h2>
+                            <blockquote>
+                                <p>In 1960, we accomplished a historic feat when we reached the deepest known point on the Earth's surface — the ocean floor of the Mariana Trench, which lies at a depth of 10,916 meters. As scientists, we had long assumed that no multicellular organisms could survive in such a harsh environment. However, to our surprise, we found that the deep sea was teeming with life, with many species still waiting to be discovered.</p>
+                            </blockquote>
                         </div>
+                    </section>
+
+                    <section class="specimens-exhibition">
+                        <h2 class="gallery-label">Exhibition</h2>
+                        <p><i>Specimens</i> was part of MuseumWeek’s exhibition <a href="https://verse.works/exhibitions/reconciliation-with-the-living"><i>Reconciliation with the Living</i></a>, presented at Verse Gallery, London in 2022 and at Aria Art Gallery in Florence in 2023.</p>
+                    </section>
+
+                    <div class="specimens-comparison">
+                        <figure class="specimen-card specimen-film">
+                            <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                                   aria-labelledby="film-c" data-desktop-poster="specimen-c-poster.jpg" data-mobile-poster="specimen-c-mobile-poster.jpg">
+                                <source src="specimen-c-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                                <source src="specimen-c-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                                <source src="specimen-c-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                                <source src="specimen-c-960x540.webm" type='video/webm; codecs="vp9"'>
+                                <a href="specimen-c-1440x810.mp4">Watch Specimen C</a>
+                            </video>
+                            <figcaption id="film-c">Specimen C</figcaption>
+                        </figure>
+                        <aside class="specimens-reference" aria-label="Inspiration for Specimen C">
+                            <figure class="specimen-card">
+                                <img src="587x394_spec_c_portugese_man_o_war.jpg" width="587" height="394" loading="lazy" alt="A Portuguese man o’ war with a translucent float resting on an Azorean beach">
+                            </figure>
+                            <p>On a beach in the Azores, I came across a Portuguese man o’ war. I used its clear float as the starting point for Specimen C, whose body swells and shrinks in an uneven rhythm.</p>
+                        </aside>
                     </div>
-                </section>
+
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-d" data-desktop-poster="specimen-d-poster.jpg" data-mobile-poster="specimen-d-mobile-poster.jpg">
+                            <source src="specimen-d-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-d-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-d-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-d-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-d-1440x810.mp4">Watch Specimen D</a>
+                        </video>
+                        <figcaption id="film-d">Specimen D</figcaption>
+                    </figure>
+
+                    <section id="project-story-continued" class="specimens-story specimens-story-continued">
+                        <figure class="specimen-card">
+                            <img src="1174x788_spec_d.jpg" width="1174" height="788" loading="lazy" alt="Close-up of the yellow-green lobes of Specimen D">
+                        </figure>
+                        <div class="specimens-story-copy">
+                            <h2 class="gallery-label">Project story · continued</h2>
+                            <blockquote>
+                                <p>Fast forward to today, and I find myself exploring a new frontier of discovery — the digital realm. <i>Specimens</i> is a collection of procedurally generated and animated imaginary creatures that draw inspiration from the deep-sea organisms discovered in the Mariana Trench. I’ve combined patterns, behaviors, and structures from these organisms to create new digital life forms that blur the line between science and art.</p>
+                            </blockquote>
+                        </div>
+                    </section>
+
+                    <figure class="specimen-card specimen-film">
+                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
+                               aria-labelledby="film-b" data-desktop-poster="specimen-b-poster.jpg" data-mobile-poster="specimen-b-mobile-poster.jpg">
+                            <source src="specimen-b-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
+                            <source src="specimen-b-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
+                            <source src="specimen-b-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
+                            <source src="specimen-b-960x540.webm" type='video/webm; codecs="vp9"'>
+                            <a href="specimen-b-1440x810.mp4">Watch Specimen B</a>
+                        </video>
+                        <figcaption id="film-b">Specimen B</figcaption>
+                    </figure>
+                </div>
 
                 <section class="project-pagination reveal" aria-label="Project navigation">
                     <div class="project-nav-links">
