@@ -1,29 +1,97 @@
-// Only the first Specimens project in the Seans preview has a mobile gallery.
-if (project?.id === 'specimens') {
-    const layout = new URLSearchParams(location.search).get('layout');
-    if (['line', 'atlas', 'close'].includes(layout)) {
-        document.body.dataset.layout = layout;
+// Mobile presentation is shared. The optional lightbox belongs to Specimens only.
+if (project && artistEdition) {
+    if (project.id === 'specimens') {
+        const layout = new URLSearchParams(location.search).get('layout');
+        if (!siteRoot && ['line', 'atlas', 'close'].includes(layout)) document.body.dataset.layout = layout;
+        const reference = document.querySelector('#gallery .still:has(p)');
+        if (reference) reference.id = 'azores';
     }
-    const reference = document.querySelector('#gallery .still:has(p)');
-    if (reference) reference.id = 'azores';
     const mobileLayout = matchMedia('(max-width: 767px), (orientation: landscape) and (pointer: coarse) and (max-height: 540px)');
     let gallery;
     function updateGallery() {
-        if (mobileLayout.matches && !gallery) gallery = createSpecimensGallery();
-        gallery?.setMobile(mobileLayout.matches);
+        if (mobileLayout.matches && !gallery) gallery = createMobileGallery();
+        gallery?.(mobileLayout.matches);
     }
     mobileLayout.addEventListener('change', updateGallery);
     updateGallery();
 }
 
-function createSpecimensGallery() {
-    const originals = [...document.querySelectorAll('#gallery figure :is(video, img)')];
+function addGemmulesCollages(plates) {
+    const photos = [...plates.querySelectorAll('figure')];
+    ['I', 'II', 'III'].forEach((roman, i) => {
+        const base = mediaPath('gemmules/collage-' + (i + 1));
+        const figure = document.createElement('figure');
+        figure.className = 'film collage mobile-plate';
+        figure.innerHTML = `${player(base + '.mp4', 'Collage ' + roman, true)}
+            <figcaption><span class="micro">${count(2 * i + 1)}</span> Collage ${roman}</figcaption>`;
+        plates.insertBefore(figure, photos[i] || null);
+        const film = figure.querySelector('video');
+        film.poster = base + '-poster.jpg';
+        visibility.observe(film);
+    });
+}
+
+function createMobileGallery() {
+    const plates = document.querySelector('#gallery .plates');
+    const originals = [...plates.querySelectorAll('figure :is(video, img)')];
     const microscope = !document.body.dataset.layout;
     const labels = project.plates.map(item => {
         if (item.film) return 'Specimen ' + item.film.toUpperCase();
         if (microscope && item.latinName) return item.latinName + ' · Reference';
         return item.label;
     });
+    if (project.id === 'gemmules') addGemmulesCollages(plates);
+    const figures = [...plates.querySelectorAll('figure')];
+    originals.forEach((element, i) => {
+        const frame = document.createElement('div');
+        frame.className = 'specimen-frame';
+        element.before(frame);
+        frame.append(element);
+        if (element.tagName !== 'IMG') return;
+        const caption = frame.nextElementSibling;
+        const [title, kind = 'Detail'] = labels[i].split(' · ');
+        const item = project.plates[i];
+        if (microscope) {
+            const figure = frame.parentElement;
+            figure.classList.add('microscope');
+            const number = count(figures.indexOf(figure) + 1);
+            const original = document.createElement('span');
+            original.className = 'original-label';
+            original.append(...caption.childNodes);
+            caption.innerHTML = `<span class="lens-only">
+                <i${item.latinName ? ' lang="la"' : ''}>${item.lensTitle || title}</i>
+                <span class="micro">${number} / ${kind}</span>
+            </span>`;
+            caption.append(original);
+        } else if (['atlas', 'line'].includes(document.body.dataset.layout)) {
+            const label = document.createElement('span');
+            label.className = 'still-label';
+            label.innerHTML = `<span class="still-name">${title}</span><span class="still-kind">${kind}</span>`;
+            caption.replaceChildren(caption.querySelector('.micro'), label);
+        }
+    });
+
+    // Restore only by explicitly opting the first project in on the Seans preview.
+    const lightbox = project.id === 'specimens' && document.documentElement.hasAttribute('data-lightbox');
+    const closeViewer = lightbox ? createSpecimensViewer(originals, labels) : null;
+    const films = plates.querySelectorAll('video');
+    function updateControls() {
+        const mobile = document.body.classList.contains('specimen-mobile');
+        films.forEach(film => {
+            film.controls = !mobile || (!lightbox && motion.matches);
+            if (!mobile || motion.matches) film.pause();
+        });
+        onScreen.forEach(sync);
+    }
+    motion.addEventListener('change', updateControls);
+    return enabled => {
+        if (!enabled) closeViewer?.();
+        document.body.classList.toggle('specimen-mobile', enabled);
+        updateControls();
+    };
+}
+
+function createSpecimensViewer(originals, labels) {
     const portrait = matchMedia('(orientation: portrait)');
     const icon = path => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -71,34 +139,7 @@ function createSpecimensGallery() {
         trigger.setAttribute('aria-label', 'Enlarge: ' + labels[i]);
         trigger.setAttribute('aria-haspopup', 'dialog');
         trigger.innerHTML = expand;
-        const frame = document.createElement('div');
-        frame.className = 'specimen-frame';
-        element.before(frame);
-        frame.append(element, trigger);
-        if (element.tagName === 'IMG' && microscope) {
-            const caption = frame.nextElementSibling;
-            const [title, kind] = labels[i].split(' · ');
-            const number = caption.querySelector('.micro');
-            const latin = project.plates[i].latinName;
-            frame.parentElement.classList.add('microscope');
-            caption.innerHTML = `<span class="lens-only"><i${latin ? ' lang="la"' : ''}>${title}</i></span>
-                <span class="micro">${number.textContent}<span class="lens-only"> / ${kind}</span></span>
-                <span class="original-label">${project.plates[i].label}</span>`;
-        }
-        if (element.tagName === 'IMG' && ['atlas', 'line'].includes(document.body.dataset.layout)) {
-            const caption = frame.nextElementSibling;
-            const [title, kind] = labels[i].split(' · ');
-            const label = document.createElement('span');
-            label.className = 'still-label';
-            const type = document.createElement('span');
-            type.className = 'still-kind';
-            type.textContent = kind;
-            const name = document.createElement('span');
-            name.className = 'still-name';
-            name.textContent = title;
-            label.append(name, type);
-            caption.replaceChildren(caption.querySelector('.micro'), label);
-        }
+        element.parentElement.append(trigger);
         trigger.addEventListener('click', () => {
             document.body.classList.add('viewing-specimen');
             onScreen.forEach(sync);
@@ -210,17 +251,5 @@ function createSpecimensGallery() {
             move(dx < 0 ? 1 : -1);
         }
     };
-    return {
-        setMobile(enabled) {
-            if (!enabled) finish();
-            document.body.classList.toggle('specimen-mobile', enabled);
-            originals.forEach(item => {
-                if (item.tagName === 'VIDEO') {
-                    item.controls = !enabled;
-                    if (!enabled) item.pause();
-                }
-            });
-            onScreen.forEach(sync);
-        }
-    };
+    return finish;
 }

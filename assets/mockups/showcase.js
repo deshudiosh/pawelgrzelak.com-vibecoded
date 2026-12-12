@@ -120,7 +120,7 @@ function artistOpening() {
         ? `<div class="cinema-foot">
             <a class="down" href="#gallery">View project ${arrow}</a>
             ${motionButton()}
-        </div>${project.id === 'specimens' ? scrollIndicator('gallery', 'Scroll to the series') : ''}`
+        </div>${scrollIndicator('gallery', 'Scroll to ' + project.title + ' gallery')}`
         : scrollIndicator('work', 'Scroll to projects');
     return `<nav class="artist-nav" aria-label="Portfolio">
         <a class="monogram" href="${page}#top" aria-label="Paweł Grzelak, home">PG</a>

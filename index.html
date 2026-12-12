@@ -1,230 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-style="seans" data-showreel data-artist data-site-root="./">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paweł Grzelak | 3D Artist</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120f11">
+    <title>Paweł Grzelak | 3D Artist &amp; Animator</title>
+    <meta name="description" content="3D animation and digital art by Paweł Grzelak. Selected projects inspired by the shapes and movements of organisms in nature.">
+    <link rel="icon" href="./assets/mockups/pg.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./assets/favicons/apple-touch-icon.png">
+    <link rel="preload" as="image" media="(max-width: 767px)" href="./assets/landing-mobile-poster.jpg">
+    <link rel="preload" as="image" media="(min-width: 768px)" href="./assets/landing-desktop-poster.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicons/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
-    <link rel="icon" href="assets/favicons/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="./assets/mockups/portfolio.css?v=seans-07">
+    <link rel="stylesheet" href="./assets/mockups/showcase.css?v=seans-07">
+    <link rel="stylesheet" href="./assets/mockups/seans-07.css?v=seans-07">
+    <script defer src="./assets/mockups/showcase.js?v=seans-07"></script>
+    <script defer src="./assets/mockups/portfolio.js?v=seans-07"></script>
 </head>
 <body>
-
-    <!-- Landing Page -->
-    <header id="landing">
-        <div class="video-wrapper">
-            <!-- Desktop (landscape 16:9) video -->
-            <video class="bg-video desktop" autoplay muted loop playsinline poster="assets/landing-desktop-poster.jpg">
-                <source src="assets/landing-desktop-1920x1080.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 768px)">
-                <source src="assets/landing-desktop-1280x720.webm" type="video/webm" media="(min-width: 768px)">
-                Your browser does not support the video tag.
-            </video>
-
-            <!-- Mobile (portrait 9:16) video -->
-            <video class="bg-video mobile" autoplay muted loop playsinline poster="assets/landing-mobile-poster.jpg">
-                <source src="assets/landing-mobile-1080x1920.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(max-width: 767px)">
-                <source src="assets/landing-mobile-720x1280.webm" type="video/webm" media="(max-width: 767px)">
-                Your browser does not support the video tag.
-            </video>
-
-            <div class="overlay-gradient"></div>
-        </div>
-
-        <div class="landing-content">
-            <h1 class="artist-name">PAWEŁ GRZELAK</h1>
-            <p class="artist-subtitle">3D ARTIST & ANIMATOR</p>
-        </div>
-
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <div class="arrow">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </header>
-
-    <!-- Navigation (Hidden initially) -->
-    <nav id="main-nav">
-        <div class="nav-container">
-            <a href="#landing" class="logo">PG</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="#work">Work</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#tutorials">Tutorials</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <!-- Main Content -->
-    <main>
-        <section id="work" class="section">
-            <div class="container">
-                <h2 class="section-title reveal">Selected Work</h2>
-                <div class="projects-grid">
-                    <a href="specimens/" class="project-card reveal" data-project="specimens">
-                        <video class="project-thumb desktop" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/specimens_vol1-desktop-poster.jpg" aria-hidden="true">
-                            <source data-src="assets/specimens_vol1-desktop-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 768px)">
-                            <source data-src="assets/specimens_vol1-desktop-960x540.webm" type='video/webm; codecs="vp9"' media="(min-width: 768px)">
-                        </video>
-                        <video class="project-thumb mobile" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/specimens_vol1-mobile-poster.jpg" aria-hidden="true">
-                            <source data-src="assets/specimens_vol1-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                            <source data-src="assets/specimens_vol1-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                        </video>
-                        <div class="project-info">
-                            <h3>Specimens</h3>
-                        </div>
-                    </a>
-                    <!-- Projects will be injected here or hardcoded later -->
-                    <a href="specimens-vol2/" class="project-card reveal" data-project="specimens-vol2">
-                        <!-- Desktop (landscape) thumbnail video -->
-                        <video class="project-thumb desktop" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/specimens_vol2-desktop-poster.jpg">
-                            <source data-src="assets/specimens_vol2-desktop-1440x810.mp4" type="video/mp4" media="(min-width: 768px)">
-                            <source data-src="assets/specimens_vol2-desktop-960x540.webm" type="video/webm" media="(min-width: 768px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <!-- Mobile (portrait) thumbnail video -->
-                        <video class="project-thumb mobile" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/specimens_vol2-mobile-poster.jpg">
-                            <source data-src="assets/specimens_vol2-mobile-900x1600.mp4" type="video/mp4" media="(max-width: 767px)">
-                            <source data-src="assets/specimens_vol2-mobile-540x960.webm" type="video/webm" media="(max-width: 767px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <div class="project-info">
-                            <h3>Specimens vol2</h3>
-                        </div>
-                    </a>
-                    <a href="embroidery/" class="project-card reveal" data-project="embroidery">
-                        <!-- Desktop (landscape) thumbnail video -->
-                        <video class="project-thumb desktop" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/embroidery-desktop-poster.jpg">
-                            <source data-src="assets/embroidery-desktop-1440x810.mp4" type="video/mp4" media="(min-width: 768px)">
-                            <source data-src="assets/embroidery-desktop-960x540.webm" type="video/webm" media="(min-width: 768px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <!-- Mobile (portrait) thumbnail video -->
-                        <video class="project-thumb mobile" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/embroidery-mobile-poster.jpg">
-                            <source data-src="assets/embroidery-mobile-900x1600.mp4" type="video/mp4" media="(max-width: 767px)">
-                            <source data-src="assets/embroidery-mobile-540x960.webm" type="video/webm" media="(max-width: 767px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <div class="project-info">
-                            <h3>Embroidery</h3>
-                        </div>
-                    </a>
-                    <a href="mushrooms/" class="project-card reveal" data-project="mushrooms">
-                        <!-- Desktop (landscape) thumbnail video -->
-                        <video class="project-thumb desktop" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/mushrooms-desktop-poster.jpg">
-                            <source data-src="assets/mushrooms-desktop-1440x810.mp4" type="video/mp4" media="(min-width: 768px)">
-                            <source data-src="assets/mushrooms-desktop-960x540.webm" type="video/webm" media="(min-width: 768px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <!-- Mobile (portrait) thumbnail video -->
-                        <video class="project-thumb mobile" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/mushrooms-mobile-poster.jpg">
-                            <source data-src="assets/mushrooms-mobile-900x1600.mp4" type="video/mp4" media="(max-width: 767px)">
-                            <source data-src="assets/mushrooms-mobile-540x960.webm" type="video/webm" media="(max-width: 767px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <div class="project-info">
-                            <h3>Mushrooms</h3>
-                        </div>
-                    </a>
-                    <a href="gemmules/" class="project-card project-card-gemmules reveal" data-project="gemmules">
-                        <video class="project-thumb desktop" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/gemmules-desktop-poster.jpg">
-                            <source data-src="assets/gemmules-desktop-1440x810.mp4" type="video/mp4" media="(min-width: 768px)">
-                            <source data-src="assets/gemmules-desktop-960x540.webm" type="video/webm" media="(min-width: 768px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <video class="project-thumb mobile" autoplay muted loop playsinline preload="none" data-lazy="true" poster="assets/gemmules-mobile-poster.jpg">
-                            <source data-src="assets/gemmules-mobile-900x1600.mp4" type="video/mp4" media="(max-width: 767px)">
-                            <source data-src="assets/gemmules-mobile-540x960.webm" type="video/webm" media="(max-width: 767px)">
-                            Your browser does not support the video tag.
-                        </video>
-
-                        <div class="project-info">
-                            <h3>Gemmules</h3>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="about" class="section">
-            <div class="container reveal">
-                <h2 class="section-title">About Me</h2>
-                <div class="about-content">
-                    <p>I am a 3D artist creating mostly animations of nature inspired stuff. My work explores the intersection of organic forms and digital precision, aiming to capture the unseen rhythms of the natural world.</p>
-                    <section class="about-exhibitions" aria-labelledby="exhibitions-title">
-                        <h3 id="exhibitions-title">Exhibitions &amp; Competitions</h3>
-                        <ul>
-                            <li>
-                                <a href="https://www.museum-week.org/reconciliation-with-the-living">Specimens — Reconciliation with the Living</a>
-                                <span>MuseumWeek · Online, 2022 and Florence, 2023</span>
-                            </li>
-                            <li>
-                                <a href="https://verse.works/exhibitions/symplasmaexperiment-imperfections">Symplasma: Experiment — Imperfections</a>
-                                <span>Verse · London, 2023</span>
-                            </li>
-                            <li>
-                                <a href="https://verse.works/exhibitions/the-green-collection">Padina #71 — The Green Collection</a>
-                                <span>Curated by Zancan · London, 2022</span>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
-            </div>
-        </section>
-
-        <section id="tutorials" class="section">
-            <div class="container reveal">
-                <h2 class="section-title">Tutorials</h2>
-                <p>Coming soon...</p>
-            </div>
-        </section>
-
-        <section id="contact" class="section">
-            <div class="container reveal">
-                <h2 class="section-title">Contact</h2>
-                <p class="contact-intro">Interested in collaborating or just want to say hi?</p>
-                <a href="mailto:pawelgrzelak.3d@gmail.com" class="btn-contact"><span>pawelgrzelak.3d@gmail.com</span><i class="fa-solid fa-arrow-pointer contact-icon" aria-hidden="true"></i></a>
-                
-                <div class="social-links">
-                    <a href="https://www.instagram.com/pgvisuals/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram social-link-icon" aria-hidden="true"></i><span>Instagram</span></a>
-                    <a href="https://x.com/pawelgrzelakvis" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter social-link-icon" aria-hidden="true"></i><span>Twitter</span></a>
-                    <a href="https://www.behance.net/pawelgrzelak" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-behance social-link-icon" aria-hidden="true"></i><span>Behance</span></a>
-                    <a href="links/"><i class="fa-solid fa-link social-link-icon" aria-hidden="true"></i><span>All links</span></a>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 Paweł Grzelak. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="scripts/lenis.min.js"></script>
-    <script src="script.js"></script>
+    <noscript>
+        <main class="frame">
+            <h1>Paweł Grzelak</h1>
+            <p>3D animation and digital art by Paweł Grzelak. Selected projects inspired by the shapes and movements of organisms in nature.</p>
+            <img src="./assets/landing-desktop-poster.jpg" alt="Showreel">
+            <p>Enable JavaScript to watch the animations.</p>
+            <nav aria-label="Portfolio">
+                <a href="./specimens/">Specimens</a>
+                <a href="./embroidery/">Embroidery</a>
+                <a href="./specimens-vol2/">Specimens Vol. 2</a>
+                <a href="./mushrooms/">Mushrooms</a>
+                <a href="./gemmules/">Gemmules</a>
+            </nav>
+            <a href="mailto:pawelgrzelak.3d@gmail.com">pawelgrzelak.3d@gmail.com</a>
+        </main>
+    </noscript>
 </body>
 </html>

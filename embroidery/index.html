@@ -1,79 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-style="seans" data-showreel data-artist data-site-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Project Title | Paweł Grzelak</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120f11">
+    <title>Embroidery | Paweł Grzelak</title>
+    <meta name="description" content="A leaf takes shape one stitch at a time in this 3D animation by Paweł Grzelak.">
+    <link rel="icon" href="../assets/mockups/pg.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/favicons/apple-touch-icon.png">
+    <link rel="preload" as="image" media="(max-width: 767px)" href="../assets/embroidery-mobile-poster.jpg">
+    <link rel="preload" as="image" media="(min-width: 768px)" href="../assets/embroidery-desktop-poster.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
-    <link rel="icon" href="../assets/favicons/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../assets/mockups/portfolio.css?v=seans-07">
+    <link rel="stylesheet" href="../assets/mockups/showcase.css?v=seans-07">
+    <link rel="stylesheet" href="../assets/mockups/seans-07.css?v=seans-07">
+    <script defer src="../assets/mockups/showcase.js?v=seans-07"></script>
+    <script defer src="../assets/mockups/portfolio.js?v=seans-07"></script>
+    <script defer src="../assets/mockups/specimens-viewer.js?v=seans-07"></script>
 </head>
-<body data-page="project" data-project="embroidery">
-
-    <nav id="main-nav" class="visible" style="transform: translateY(0); background: var(--nav-bg);">
-        <div class="nav-container">
-            <a href="../" class="logo">PG</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="../#work">Work</a></li>
-                <li><a href="../#about">About</a></li>
-                <li><a href="../#tutorials">Tutorials</a></li>
-                <li><a href="../#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main>
-        <header class="project-header">
-            <h1 class="section-title project-title" style="border: none; margin-bottom: 10px;">Project Title</h1>
-            <p class="artist-subtitle project-subtitle">Category / Year</p>
-        </header>
-
-        <div class="project-video-container">
-            <video class="project-video" autoplay muted playsinline controls poster="../assets/embroidery-desktop-poster.jpg">
-                <source class="project-video-source" src="../assets/embroidery-desktop-1440x810.mp4" type="video/mp4">
-                Your browser does not support the video tag.
-            </video>
-        </div>
-
-        <div class="project-description">
-            <p class="project-copy">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
-        </div>
-
-        <section class="project-pagination" aria-label="Project navigation">
-            <div class="project-nav-links">
-                <a href="../specimens-vol2/" class="project-nav-link project-nav-prev">
-                    <span class="project-nav-label">Prev</span>
-                    <strong class="project-nav-name">Previous Project</strong>
-                </a>
-                <a href="../mushrooms/" class="project-nav-link project-nav-next">
-                    <span class="project-nav-label">Next</span>
-                    <strong class="project-nav-name">Next Project</strong>
-                </a>
-            </div>
-            <a href="../" class="back-link">
-                <span class="back-link-arrow" aria-hidden="true"></span>
-                <span>Back to all projects</span>
-            </a>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Paweł Grzelak. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="../scripts/lenis.min.js"></script>
-    <script src="../script.js"></script>
+<body data-project="embroidery">
+    <noscript>
+        <main class="frame">
+            <h1>Embroidery</h1>
+            <p>A leaf takes shape one stitch at a time in this 3D animation by Paweł Grzelak.</p>
+            <img src="../assets/embroidery-desktop-poster.jpg" alt="Embroidery">
+            <p>Enable JavaScript to watch the animations.</p>
+            <nav aria-label="Portfolio">
+                <a href="../">Home</a>
+                <a href="../specimens/">Specimens</a>
+                <a href="../specimens-vol2/">Specimens Vol. 2</a>
+                <a href="../mushrooms/">Mushrooms</a>
+                <a href="../gemmules/">Gemmules</a>
+            </nav>
+            <a href="mailto:pawelgrzelak.3d@gmail.com">pawelgrzelak.3d@gmail.com</a>
+        </main>
+    </noscript>
 </body>
 </html>

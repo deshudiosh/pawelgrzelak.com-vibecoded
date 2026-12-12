@@ -1,4 +1,4 @@
-// Shared project data and video playback for the portfolio previews.
+// Shared by the published portfolio and the Seans previews.
 const style = document.documentElement.dataset.style;
 const reelEdition = document.documentElement.hasAttribute('data-showreel');
 const artistEdition = document.documentElement.hasAttribute('data-artist');
@@ -6,9 +6,11 @@ const workLabel = artistEdition
     ? '<span class="work-wide">All projects</span><span class="work-mobile">Selected works</span>'
     : 'All projects';
 const livePreview = document.documentElement.hasAttribute('data-preview');
-const home = livePreview ? './' : artistEdition ? 'seans-07.html' : reelEdition ? 'seans-06.html' : style + '.html';
-// The LTE preview keeps its mobile-friendly MP4s and stills alongside index.html.
-const mediaPath = path => livePreview ? path.replace(/^\.\.\/\.\.\//, './') : path;
+const siteRoot = document.documentElement.dataset.siteRoot;
+const home = siteRoot || (livePreview ? './' : artistEdition ? 'seans-07.html' : reelEdition ? 'seans-06.html' : style + '.html');
+// Media paths are relative to this script, including on nested GitHub Pages routes.
+const scriptURL = document.currentScript.src;
+const mediaPath = path => livePreview ? path.replace(/^\.\.\/\.\.\//, './') : new URL(path, scriptURL).href;
 const edition = document.title.split(' · ').pop();
 const showcase = style === 'seans' || style === 'indeks';
 const projects = [
@@ -34,7 +36,7 @@ const projects = [
         intro: 'A leaf takes shape one stitch at a time. As the threads turn, the light picks out the direction of each stitch.',
         plates: [
             { photo: 'embroidery-1.webp', label: 'Leaf', alt: 'Turquoise threads shaping a leaf on dark cloth' },
-            { photo: 'embroidery-2.webp', label: 'Stitch detail', alt: 'Slender gold and pink stitches seen close up' }
+            { photo: 'embroidery-2.webp', label: 'Stitch detail', lensTitle: 'Stitches', alt: 'Slender gold and pink stitches seen close up' }
         ]
     },
     {
@@ -42,10 +44,11 @@ const projects = [
         clip: '../../assets/specimens_vol2',
         intro: 'This volume continues my series of imaginary deep-sea creatures. The camera follows three new specimens in the dark, moving close enough to pick out a single filament as it bends.',
         plates: [
-            { film: 'g' }, { film: 'f' },
-            { photo: '../../specimens-vol2/specimen-f-detail.jpg', label: 'Specimen F · Detail', alt: 'Clear beads at the tips of the antennae' },
+            { film: 'g', quote: 'For this volume, I imagined a limb halfway between an octopus’s arm and a tarantula’s leg. It could curl along its length or fold at a sharp angle. I looked to jellyfish for the translucent membranes that stretch between the limbs.' },
+            { film: 'f' },
+            { photo: '../../specimens-vol2/specimen-f-detail.jpg', label: 'Specimen F · Detail', alt: 'Clear beads at the tips of the antennae', mobileNote: 'For Specimen F, I focused on its slender antennae. Each curves in a slightly different arc and ends in a tiny translucent bead.' },
             { film: 'h' },
-            { photo: '../../specimens-vol2/microplancton.webp', label: 'Microplankton', alt: 'Tiny suspended specks by a green lobe of Specimen H', note: 'I used microplankton to make the movement of the water visible. As the creatures swim, tiny specks trace the currents they leave behind.' }
+            { photo: '../../specimens-vol2/microplancton.webp', label: 'Microplankton', lensTitle: 'Micro&shy;plankton', alt: 'Tiny suspended specks by a green lobe of Specimen H', note: 'I used microplankton to make the movement of the water visible. As the creatures swim, tiny specks trace the currents they leave behind.' }
         ]
     },
     {
@@ -62,14 +65,14 @@ const projects = [
         clip: '../../assets/gemmules',
         intro: 'Short motion studies built from clusters of repeating organic forms. Fine black traces follow each change in shape.',
         plates: [
-            { photo: 'gemmules-1.webp', label: 'Pair', alt: 'Two groups of fine black filaments drawn against white' },
+            { photo: 'gemmules-1.webp', label: 'Pair', lensTitle: 'Filaments', alt: 'Two groups of fine black filaments drawn against white' },
             { photo: 'gemmules-2.webp', label: 'Variations', alt: 'Six different clusters of looping filaments' }
         ]
     }
 ];
-const requested = new URLSearchParams(location.search).get('project');
+const requested = siteRoot ? document.body.dataset.project : new URLSearchParams(location.search).get('project');
 const project = projects.find(item => item.id === requested);
-const pathFor = item => home + '?project=' + item.id;
+const pathFor = item => siteRoot ? siteRoot + item.id + '/' : home + '?project=' + item.id;
 const count = n => String(n).padStart(2, '0');
 const arrow = '<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M12 4l8 8-8 8"/></svg>';
 const flower = `<svg class="flower" viewBox="-51 -51 102 102" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
@@ -148,15 +151,21 @@ function work() {
             ${artistEdition ? `<div class="bio-more">
                 <h3 class="micro">Articles</h3>
                 <a href="https://www.sidefx.com/specimens/">Specimens <span>SideFX · Interview</span></a>
-                <h3 class="micro">Competitions</h3>
-                <p class="pending-entry">Mushroom Generator <span>Details to follow</span></p>
+                ${siteRoot ? '' : `<h3 class="micro">Competitions</h3>
+                <p class="pending-entry">Mushroom Generator <span>Details to follow</span></p>`}
             </div>` : ''}
         </div>
     </section>`;
 }
 
 // Story sections follow their gallery items without taking a number.
-function specimenStory(id) {
+function specimenStory(id, quote) {
+    if (quote) {
+        return `<section class="specimen-story" id="project-story">
+            <h2>Project story</h2>
+            <p>${quote}</p>
+        </section>`;
+    }
     if (id === 'project-story-continued') {
         return `<section class="specimen-story" id="project-story-continued">
             <h2>Project story · continued</h2>
@@ -182,7 +191,8 @@ function plate(item, i) {
         ${content}
         <figcaption><span class="micro">${style === 'zielnik' ? 'Fig. ' : ''}${count(i + 1)}</span> ${name}</figcaption>
         ${item.note ? `<p>${item.note}</p>` : ''}
-    </figure>${artistEdition && item.story ? specimenStory(item.story) : ''}`;
+        ${artistEdition && item.mobileNote ? `<p class="mobile-plate">${item.mobileNote}</p>` : ''}
+    </figure>${artistEdition && (item.story || item.quote) ? specimenStory(item.story, item.quote) : ''}`;
 }
 
 function gallery() {
@@ -222,7 +232,7 @@ function footer() {
 }
 
 if (project) {
-    document.title = project.title + ' · ' + document.title;
+    if (!siteRoot) document.title = project.title + ' · ' + document.title;
     document.body.classList.add('project', project.id);
 }
 document.body.innerHTML = opening() + '<main>' + (project ? gallery() : work()) + '</main>' + footer();
@@ -245,6 +255,10 @@ let autoplay = !motion.matches;
 
 function sources(video, loadClip, portrait = phone.matches) {
     const clip = video.dataset.clip;
+    if (clip.endsWith('.mp4')) {
+        if (loadClip && !video.hasAttribute('src')) video.src = clip;
+        return;
+    }
     // The Seans grid mixes portrait and landscape cards even on wide screens.
     const mobile = video.closest('.sheet') ? video.clientHeight > video.clientWidth : portrait;
     const landing = clip.endsWith('landing');
@@ -260,8 +274,10 @@ function sources(video, loadClip, portrait = phone.matches) {
     }
     const mp4 = landing ? (mobile ? '1080x1920' : '1920x1080') : (mobile ? '900x1600' : '1440x810');
     const webm = landing ? (mobile ? '720x1280' : '1280x720') : (mobile ? '540x960' : '960x540');
+    // Keep the smaller H.264 rendition as a fallback for browsers without AV1 or VP9.
     video.innerHTML = `<source src="${base}-${mp4}.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-        <source src="${base}-${webm}.webm" type='video/webm; codecs="vp9"'>`;
+        <source src="${base}-${webm}.webm" type='video/webm; codecs="vp9"'>
+        ${siteRoot ? `<source src="${base}.mp4" type="video/mp4">` : ''}`;
     if (replacing) video.load();
 }
 

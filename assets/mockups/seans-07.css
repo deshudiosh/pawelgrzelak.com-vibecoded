@@ -5,7 +5,7 @@
 .cinema .stage-film::after {
     background: linear-gradient(180deg, transparent 30%, #0805064d 53%, #080506ce 87%, #080506ef);
 }
-.specimens:not(.specimen-mobile) .scroll-indicator,
+.project:not(.specimen-mobile) .scroll-indicator,
 .specimen-mobile .cinema-foot { display: none; }
 body:is(:not(.project), .specimen-mobile) .cinema {
     --bottom-inset: max(clamp(16px, 4.4svh, 40px), env(safe-area-inset-bottom));
@@ -132,13 +132,13 @@ body:not(.project) .headline .micro {
     .work-wide { display: none; }
     .work-mobile { display: inline; }
     #work { padding-top: 92px; }
-    :is(#work, #about, #contact, .specimens #gallery) h2 {
+    :is(#work, #about, #contact, #gallery) h2 {
         font: 500 15px/1.35 var(--label);
         letter-spacing: .09em;
         color: var(--accent);
     }
-    :is(#work, #about, #contact, .specimens #gallery) h2::before { content: "/ "; }
-    body:not(.project) h2::after, .specimens #gallery h2::after { content: " /"; }
+    :is(#work, #about, #contact, #gallery) h2::before { content: "/ "; }
+    body:not(.project) h2::after, #gallery h2::after { content: " /"; }
     .specimen-story {
         display: block;
         grid-column: 1 / -1;
@@ -219,21 +219,33 @@ body:not(.project) .headline .micro {
     [data-style="seans"] .stills .sheet h3 { font-size: 4.5vw; }
 }
 
-/* Specimens · mobile lightbox */
+/* Shared mobile project galleries */
+.project:not(.specimen-mobile) .mobile-plate { display: none; }
+.project:not(.specimen-mobile) .original-label { display: contents; }
+.specimen-mobile .plates { grid-template-columns: minmax(0, 1fr); }
+.specimen-mobile .intro { grid-template-columns: 1fr; }
+.specimen-mobile .cinema h1 { text-wrap: balance; }
+.specimen-mobile.specimens-vol2 .cinema h1 { max-width: 5.2em; }
+.specimen-mobile .film.collage video {
+    aspect-ratio: auto 1;
+    object-fit: contain;
+    background: #e8e8e8;
+}
+.specimen-mobile .film.collage:nth-of-type(3) video { aspect-ratio: 8 / 7; }
 .specimens:not(.specimen-mobile) .specimen-expand { display: none; }
 .specimen-frame { display: contents; }
 .specimen-mobile .specimen-frame { display: block; position: relative; }
 @media (max-width: 767px) {
     .specimen-mobile .film video { aspect-ratio: 2 / 3; object-fit: cover; }
 }
-.specimen-mobile .series .still {
+.specimen-mobile .plates .still {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 50%;
     column-gap: clamp(12px, 4vw, 24px);
     align-items: center;
 }
 .specimen-mobile .still .specimen-frame { grid-area: 1 / 2; }
-.specimen-mobile .series .still img { aspect-ratio: auto; }
+.specimen-mobile .plates .still img { aspect-ratio: auto; }
 .specimen-mobile .still figcaption {
     display: block;
     margin: 0;
@@ -257,7 +269,7 @@ body:not(.project) .headline .micro {
 .microscope .lens-only { display: none; }
 .specimen-mobile .microscope .lens-only { display: inline; }
 .specimen-mobile .microscope .original-label { display: none; }
-.specimen-mobile .series .microscope {
+.specimen-mobile .plates .microscope {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 0;
     margin-bottom: 26px;
@@ -269,13 +281,16 @@ body:not(.project) .headline .micro {
     outline: 1px solid #ffcb7570;
     outline-offset: 4px;
 }
-.specimen-mobile .series .microscope img {
+.specimen-mobile .plates .microscope img {
     aspect-ratio: 1;
     border-radius: 50%;
     object-fit: cover;
 }
 .specimen-mobile .microscope:has(+ #project-story) img { object-position: 18% center; }
 .specimen-mobile #azores img { object-position: 53% center; }
+.specimen-mobile.gemmules .microscope img { object-position: 4% center; }
+.specimen-mobile.gemmules .microscope:nth-child(even of .still) img { object-position: 52% center; }
+.specimen-mobile.specimens-vol2 .microscope:last-child i { font-size: clamp(1.3rem, 6vw, 2rem); }
 .specimen-mobile .microscope .specimen-expand {
     align-items: flex-end;
     justify-content: center;
@@ -321,6 +336,7 @@ body:not(.project) .headline .micro {
 }
 .specimen-mobile .microscope i {
     display: block;
+    overflow-wrap: anywhere;
     font: italic clamp(1.3rem, 8.5vw - 5px, 2.4rem)/1.05 Georgia, serif;
     letter-spacing: -.025em;
 }

@@ -1,199 +1,41 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-style="seans" data-showreel data-artist data-site-root="../">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#120f11">
     <title>Specimens | Paweł Grzelak</title>
+    <meta name="description" content="A series of animated creatures inspired by the forms and movements of deep-sea life.">
+    <link rel="icon" href="../assets/mockups/pg.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../assets/favicons/apple-touch-icon.png">
+    <link rel="preload" as="image" media="(max-width: 767px)" href="../specimens/specimens_landing-mobile-poster.jpg">
+    <link rel="preload" as="image" media="(min-width: 768px)" href="../specimens/specimens_landing-desktop-poster.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicons/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicons/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicons/apple-touch-icon.png">
-    <link rel="icon" href="../assets/favicons/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap">
+    <link rel="stylesheet" href="../assets/mockups/portfolio.css?v=seans-07">
+    <link rel="stylesheet" href="../assets/mockups/showcase.css?v=seans-07">
+    <link rel="stylesheet" href="../assets/mockups/seans-07.css?v=seans-07">
+    <script defer src="../assets/mockups/showcase.js?v=seans-07"></script>
+    <script defer src="../assets/mockups/portfolio.js?v=seans-07"></script>
+    <script defer src="../assets/mockups/specimens-viewer.js?v=seans-07"></script>
 </head>
-<body data-page="project" data-project="specimens">
-
-    <nav id="main-nav">
-        <div class="nav-container">
-            <a href="../#landing" class="logo">PG</a>
-            <button class="hamburger" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            <ul class="nav-links">
-                <li><a href="../#work">Work</a></li>
-                <li><a href="../#about">About</a></li>
-                <li><a href="../#tutorials">Tutorials</a></li>
-                <li><a href="../#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <main>
-        <header class="project-hero">
-            <video class="project-hero-video desktop" autoplay muted loop playsinline preload="metadata" poster="./specimens_landing-desktop-poster.jpg">
-                <source src="./specimens_landing-desktop-1920x1080.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(min-width: 768px)">
-                <source src="./specimens_landing-desktop-1280x720.webm" type="video/webm" media="(min-width: 768px)">
-                Your browser does not support the video tag.
-            </video>
-            <video class="project-hero-video mobile" autoplay muted loop playsinline preload="metadata" poster="./specimens_landing-mobile-poster.jpg">
-                <source src="./specimens_landing-mobile-1080x1920.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                <source src="./specimens_landing-mobile-720x1280.webm" type="video/webm" media="(width < 768px)">
-                Your browser does not support the video tag.
-            </video>
-            <div class="project-hero-copy reveal active">
-                <h1 class="project-title">Specimens</h1>
-                <p class="artist-subtitle project-subtitle">Personal art project / 2022</p>
-            </div>
-        </header>
-
-        <div class="scroll-indicator">
-            <div class="mouse">
-                <div class="wheel"></div>
-            </div>
-            <div class="arrow">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-
-        <section class="project-shell">
-            <div class="project-shell-inner">
-                <div class="specimens-gallery">
-                    <section class="specimens-introduction">
-                        <h2 class="gallery-label">The series</h2>
-                        <p class="project-copy">Specimens is a series of short animations imagining the creatures a deep-sea expedition might encounter. Their shapes and movements echo those seen in footage of marine life, from the slow pulse of a tentacle to the way a creature folds as it turns in the water.</p>
-                    </section>
-
-                    <figure class="specimen-card specimen-film">
-                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
-                               aria-labelledby="film-e" data-desktop-poster="specimen-e-poster.jpg" data-mobile-poster="specimen-e-mobile-poster.jpg">
-                            <source src="specimen-e-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                            <source src="specimen-e-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                            <source src="specimen-e-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-                            <source src="specimen-e-960x540.webm" type='video/webm; codecs="vp9"'>
-                            <a href="specimen-e-1440x810.mp4">Watch Specimen E</a>
-                        </video>
-                        <figcaption id="film-e">Specimen E</figcaption>
-                    </figure>
-
-                    <figure class="specimen-card specimen-film">
-                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
-                               aria-labelledby="film-a" data-desktop-poster="specimen-a-poster.jpg" data-mobile-poster="specimen-a-mobile-poster.jpg">
-                            <source src="specimen-a-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                            <source src="specimen-a-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                            <source src="specimen-a-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-                            <source src="specimen-a-960x540.webm" type='video/webm; codecs="vp9"'>
-                            <a href="specimen-a-1440x810.mp4">Watch Specimen A</a>
-                        </video>
-                        <figcaption id="film-a">Specimen A</figcaption>
-                    </figure>
-
-                    <section id="project-story" class="specimens-story">
-                        <figure class="specimen-card">
-                            <img src="1174x788_spec_a.jpg" width="1174" height="788" loading="lazy" alt="Translucent branches with yellow tips against a black background">
-                        </figure>
-                        <div class="specimens-story-copy">
-                            <h2 class="gallery-label">Project story</h2>
-                            <blockquote>
-                                <p>In 1960, we accomplished a historic feat when we reached the deepest known point on the Earth's surface — the ocean floor of the Mariana Trench, which lies at a depth of 10,916 meters. As scientists, we had long assumed that no multicellular organisms could survive in such a harsh environment. However, to our surprise, we found that the deep sea was teeming with life, with many species still waiting to be discovered.</p>
-                            </blockquote>
-                        </div>
-                    </section>
-
-                    <section class="specimens-exhibition">
-                        <h2 class="gallery-label">Exhibition</h2>
-                        <p><i>Specimens</i> was part of MuseumWeek’s exhibition <a href="https://verse.works/exhibitions/reconciliation-with-the-living"><i>Reconciliation with the Living</i></a>, presented at Verse Gallery, London in 2022 and at Aria Art Gallery in Florence in 2023.</p>
-                    </section>
-
-                    <div class="specimens-comparison">
-                        <figure class="specimen-card specimen-film">
-                            <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
-                                   aria-labelledby="film-c" data-desktop-poster="specimen-c-poster.jpg" data-mobile-poster="specimen-c-mobile-poster.jpg">
-                                <source src="specimen-c-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                                <source src="specimen-c-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                                <source src="specimen-c-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-                                <source src="specimen-c-960x540.webm" type='video/webm; codecs="vp9"'>
-                                <a href="specimen-c-1440x810.mp4">Watch Specimen C</a>
-                            </video>
-                            <figcaption id="film-c">Specimen C</figcaption>
-                        </figure>
-                        <aside class="specimens-reference" aria-label="Inspiration for Specimen C">
-                            <figure class="specimen-card">
-                                <img src="587x394_spec_c_portugese_man_o_war.jpg" width="587" height="394" loading="lazy" alt="A Portuguese man o’ war with a translucent float resting on an Azorean beach">
-                            </figure>
-                            <p>On a beach in the Azores, I came across a Portuguese man o’ war. I used its clear float as the starting point for Specimen C, whose body swells and shrinks in an uneven rhythm.</p>
-                        </aside>
-                    </div>
-
-                    <figure class="specimen-card specimen-film">
-                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
-                               aria-labelledby="film-d" data-desktop-poster="specimen-d-poster.jpg" data-mobile-poster="specimen-d-mobile-poster.jpg">
-                            <source src="specimen-d-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                            <source src="specimen-d-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                            <source src="specimen-d-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-                            <source src="specimen-d-960x540.webm" type='video/webm; codecs="vp9"'>
-                            <a href="specimen-d-1440x810.mp4">Watch Specimen D</a>
-                        </video>
-                        <figcaption id="film-d">Specimen D</figcaption>
-                    </figure>
-
-                    <section id="project-story-continued" class="specimens-story specimens-story-continued">
-                        <figure class="specimen-card">
-                            <img src="1174x788_spec_d.jpg" width="1174" height="788" loading="lazy" alt="Close-up of the yellow-green lobes of Specimen D">
-                        </figure>
-                        <div class="specimens-story-copy">
-                            <h2 class="gallery-label">Project story · continued</h2>
-                            <blockquote>
-                                <p>Fast forward to today, and I find myself exploring a new frontier of discovery — the digital realm. <i>Specimens</i> is a collection of procedurally generated and animated imaginary creatures that draw inspiration from the deep-sea organisms discovered in the Mariana Trench. I’ve combined patterns, behaviors, and structures from these organisms to create new digital life forms that blur the line between science and art.</p>
-                            </blockquote>
-                        </div>
-                    </section>
-
-                    <figure class="specimen-card specimen-film">
-                        <video class="specimen-media" controls loop muted playsinline preload="none" width="1440" height="810"
-                               aria-labelledby="film-b" data-desktop-poster="specimen-b-poster.jpg" data-mobile-poster="specimen-b-mobile-poster.jpg">
-                            <source src="specimen-b-mobile-900x1600.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(width < 768px)">
-                            <source src="specimen-b-mobile-540x960.webm" type='video/webm; codecs="vp9"' media="(width < 768px)">
-                            <source src="specimen-b-1440x810.mp4" type='video/mp4; codecs="av01.0.08M.08"'>
-                            <source src="specimen-b-960x540.webm" type='video/webm; codecs="vp9"'>
-                            <a href="specimen-b-1440x810.mp4">Watch Specimen B</a>
-                        </video>
-                        <figcaption id="film-b">Specimen B</figcaption>
-                    </figure>
-                </div>
-
-                <section class="project-pagination reveal" aria-label="Project navigation">
-                    <div class="project-nav-links">
-                        <a href="../mushrooms/" class="project-nav-link project-nav-prev">
-                            <span class="project-nav-label">Prev</span>
-                            <strong class="project-nav-name">Previous Project</strong>
-                        </a>
-                        <a href="../specimens-vol2/" class="project-nav-link project-nav-next">
-                            <span class="project-nav-label">Next</span>
-                            <strong class="project-nav-name">Next Project</strong>
-                        </a>
-                    </div>
-                    <a href="../" class="back-link">
-                        <span class="back-link-arrow" aria-hidden="true"></span>
-                        <span>Back to all projects</span>
-                    </a>
-                </section>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <p>&copy; 2026 Paweł Grzelak. All rights reserved.</p>
-        </div>
-    </footer>
-
-    <script src="../scripts/lenis.min.js"></script>
-    <script src="../script.js"></script>
+<body data-project="specimens">
+    <noscript>
+        <main class="frame">
+            <h1>Specimens</h1>
+            <p>A series of animated creatures inspired by the forms and movements of deep-sea life.</p>
+            <img src="../specimens/specimens_landing-desktop-poster.jpg" alt="Specimens">
+            <p>Enable JavaScript to watch the animations.</p>
+            <nav aria-label="Portfolio">
+                <a href="../">Home</a>
+                <a href="../embroidery/">Embroidery</a>
+                <a href="../specimens-vol2/">Specimens Vol. 2</a>
+                <a href="../mushrooms/">Mushrooms</a>
+                <a href="../gemmules/">Gemmules</a>
+            </nav>
+            <a href="mailto:pawelgrzelak.3d@gmail.com">pawelgrzelak.3d@gmail.com</a>
+        </main>
+    </noscript>
 </body>
 </html>
